@@ -1,0 +1,8 @@
+flask
+python-dotenv
+assemblyai
+elevenlabs
+opencv-python
+pillow
+requests
+flask-cors

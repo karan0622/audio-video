@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas Forensic | AI Audio & Video Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <nav>
+        <div class="logo">VERITAS<span>FORENSIC</span></div>
+        <div class="nav-links">
+            <a href="#" class="active">Analyzer</a>
+            <a href="#">Report History</a>
+            <a href="#">API Docs</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Forensic-Grade <span>AI Detection</span></h1>
+            <p>Verify the authenticity of media using multi-layered neural analysis. Detecting deepfakes, voice clones, and synthetic manipulation with 99.8% precision.</p>
+        </section>
+
+        <section class="upload-container">
+            <div id="drop-zone" class="drop-zone">
+                <i data-lucide="upload-cloud"></i>
+                <h3>Upload Media File</h3>
+                <p>Drag & Drop or click to browse</p>
+                <span class="file-info">Supports MP3, WAV, MP4, MOV (Max 50MB)</span>
+                <input type="file" id="file-input" hidden accept="audio/*,video/*">
+            </div>
+
+            <div id="processing-state" class="processing-state hidden">
+                <div class="scanner-line"></div>
+                <div class="status-content">
+                    <div class="loader"></div>
+                    <h3>Analyzing Neural Patterns...</h3>
+                    <p id="status-text">Extracting features and running cross-reference checks</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="results-panel" class="results-panel hidden">
+            <div class="results-header">
+                <h2>Analysis <span>Report</span></h2>
+                <div class="header-btns">
+                    <button id="download-report" class="btn-outline">
+                        <i data-lucide="download"></i> Download Report
+                    </button>
+                    <button class="btn-outline" onclick="resetUI()">
+                        <i data-lucide="refresh-cw"></i> New Scan
+                    </button>
+                </div>
+            </div>
+            <div class="results-grid">
+                <div class="result-card verdict-card">
+                    <div class="card-header">
+                        <i data-lucide="shield-check"></i>
+                        <span>Final Verdict</span>
+                    </div>
+                    <h2 id="final-verdict">LITERAL AUTHENTIC</h2>
+                    <div class="confidence-bar">
+                        <div class="bar-fill" style="width: 85%;"></div>
+                    </div>
+                    <p id="confidence-text">85% Confidence Score</p>
+                    <div class="forensic-box">
+                        <label>Forensic Executive Summary</label>
+                        <p id="forensic-summary">Generating expert analysis...</p>
+                    </div>
+                </div>
+
+                <div class="result-card analysis-card">
+                    <div class="card-header">
+                        <i data-lucide="database"></i>
+                        <span>Technical Metadata</span>
+                    </div>
+                    <div id="metadata-grid" class="metadata-grid">
+                        <div class="meta-item">
+                            <label>Resolution</label>
+                            <span id="meta-res">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Frame Rate</label>
+                            <span id="meta-fps">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Duration</label>
+                            <span id="meta-dur">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Format</label>
+                            <span id="meta-format">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card analysis-card">
+                    <div class="card-header">
+                        <i data-lucide="mic-2"></i>
+                        <span>AI Voice Detection</span>
+                    </div>
+                    <div class="metric">
+                        <label>AI Generated Voice</label>
+                        <span id="audio-score">Pending...</span>
+                    </div>
+                    <div class="metric">
+                        <label>Voice Clone (ElevenLabs)</label>
+                        <span id="voice-clone">Pending...</span>
+                    </div>
+                    <div class="metric">
+                        <label>Voice Type</label>
+                        <span id="voice-style">Analyzing...</span>
+                    </div>
+                    <div class="metric">
+                        <label>Audio Detail</label>
+                        <span id="audio-pattern">Analyzing...</span>
+                    </div>
+                </div>
+
+                <div class="result-card analysis-card">
+                    <div class="card-header">
+                        <i data-lucide="video"></i>
+                        <span>AI Video Detection</span>
+                    </div>
+                    <div class="metric">
+                        <label>AI Generated Visuals</label>
+                        <span id="video-score">Pending...</span>
+                    </div>
+                    <div class="metric">
+                        <label>Frame Integrity</label>
+                        <span id="video-artifacts">Analyzing...</span>
+                    </div>
+                </div>
+
+                <div class="result-card full-width transcript-card">
+                    <div class="card-header">
+                        <i data-lucide="file-text"></i>
+                        <span>AI Transcription (AssemblyAI)</span>
+                    </div>
+                    <p id="transcript-content">Transcription will appear here...</p>
+                </div>
+
+                <div id="sources-section" class="result-card full-width hidden">
+                    <div class="card-header">
+                        <i data-lucide="globe"></i>
+                        <span>Verified Web Sources</span>
+                    </div>
+                    <div id="sources-list" class="sources-list">
+                        <!-- Sources will be injected here -->
+                    </div>
+                </div>
+
+                <div id="keyframes-section" class="result-card full-width hidden">
+                    <div class="card-header">
+                        <i data-lucide="layout-grid"></i>
+                        <span>Analyzed Keyframes</span>
+                    </div>
+                    <div id="keyframes-grid" class="keyframes-grid">
+                        <!-- Keyframes will be injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="resetUI()">Analyze Another File</button>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
